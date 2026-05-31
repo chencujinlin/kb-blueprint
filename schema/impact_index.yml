@@ -1,0 +1,20 @@
+# =============================================================================
+# 影响索引 (Impact Index)
+# =============================================================================
+# 反向影响索引。组件只正向声明 depends_on，由脚本扫描注册表和 frontmatter 后生成此文件。
+# 格式：每个组件列出被谁消费（consumed_by）。
+# =============================================================================
+
+version: 1.0.0
+updated_at: REPLACE_ME
+
+components: {}
+  # 示例：
+  # RULE.EXAMPLE_CHANNEL:
+  #   consumed_by:
+  #     - METRIC.EXAMPLE.RATE
+  #     - GOLDEN.EXAMPLE
+  #     - CONTEXT.EXAMPLE
+  # SNIPPET.EXAMPLE_FILTER:
+  #   consumed_by:
+  #     - GOLDEN.EXAMPLE

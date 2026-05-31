@@ -1,0 +1,92 @@
+---
+id: CONTEXT.TEMPLATE
+type: context_pack
+status: active
+version: 1.0.0
+updated_at: REPLACE_ME
+purpose: >
+  本 context pack 用于（场景描述）。
+  当用户需求匹配本场景时，SQL 生成 skill 应首先读取本文件。
+
+# =============================================================================
+# 参数槽位 (parameter_slots)
+# =============================================================================
+parameter_slots:
+  - name: date_range
+    description: 查询日期范围
+    required: true
+    type: date_range
+    example:
+      start: "2025-01-01"
+      end: "2025-01-31"
+    notes: 默认按需求单独确定，不预设固定窗口。
+
+  - name: data_scope
+    description: 数据范围筛选
+    required: false
+    type: list
+    default: （按实际业务默认值）
+    notes: 按项目/需求确定，不从旧 SQL 硬编码。
+
+  - name: output_grain
+    description: 输出粒度
+    required: true
+    type: enum
+    values:
+      - day
+      - week
+      - month
+    default: day
+
+  - name: run_mode
+    description: 运行模式
+    required: true
+    type: enum
+    values:
+      - direct_query
+      - mail_report
+    default: direct_query
+    notes: direct_query 输出 CTE + SELECT；mail_report 输出分步落表格式。
+
+  - name: metric_scope
+    description: 需要输出的指标集合
+    required: false
+    type: list
+
+# =============================================================================
+# 关联组件
+# =============================================================================
+metrics:
+  # - METRIC.EXAMPLE.RATE  # 按实际场景填写
+
+rules:
+  # - RULE.DATE.HIVE_CONSTANT_WINDOW
+  # - RULE.SCOPE.EXAMPLE
+
+tables:
+  # - TABLE.example_db.example_table
+
+snippets:
+  # - SNIPPET.EXAMPLE.COMMON_FILTERS
+  # - SNIPPET.STRUCTURE.PARTITION_FILTER
+
+golden_sql:
+  # - GOLDEN.EXAMPLE
+
+# =============================================================================
+# 注意事项
+# =============================================================================
+notes:
+  - 本场景的已知约束和注意事项。
+  - 命中 conflict list 时需要提示风险。
+
+# =============================================================================
+# 典型使用示例
+# =============================================================================
+examples:
+  - input: "生成按某维度聚合的某指标"
+    output_mode: direct_query
+    expected: 包含 CTE 结构、分区裁剪、安全除法、规则引用
+  - input: "生成某场景的日报邮件"
+    output_mode: mail_report
+    expected: 包含 step 分步、英文别名、允许的库落表、规则引用

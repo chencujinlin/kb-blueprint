@@ -1,0 +1,64 @@
+# =============================================================================
+# 术语表 (Glossary)
+# =============================================================================
+# 集中管理高频、容易误解、跨多个页面出现的业务术语、指标名和 SQL 结构词。
+# 术语表只放关键字，不替代业务页和指标页的详细说明。
+#
+# 术语 ID 命名规范：TERM.{分类}.{术语}
+# =============================================================================
+
+version: 1.0.0
+updated_at: REPLACE_ME
+
+terms:
+  # ---- 示例：标准术语条目 ----
+  # - id: TERM.BIZ.EXAMPLE_TERM
+  #   term: 示例术语
+  #   aliases:
+  #     - 别名1
+  #     - 别名2
+  #   definition: 术语的清晰定义，放在此处。
+  #   source_authority: user_confirmed
+  #   related:
+  #     - METRIC.EXAMPLE.RATE
+  #     - GOLDEN.EXAMPLE
+  #   sources:
+  #     - wiki/business/示例业务.md
+
+  # ---- SQL 结构术语 ----
+
+  - id: TERM.SQL.CTE
+    term: CTE
+    aliases:
+      - WITH 子句
+      - 公共表表达式
+    definition: >
+      使用 WITH ... AS (...) 定义的临时结果集，每个 CTE 职责单一，
+      最后通过 SELECT 组合输出。普通查询的推荐写法。
+    related:
+      - SNIPPET.STRUCTURE.CTE_SKELETON
+
+  - id: TERM.SQL.PARTITION
+    term: 分区字段
+    aliases:
+      - partition_date
+      - 分区裁剪
+    definition: >
+      数据表按日期分区存储。查询时必须使用分区字段限定范围以裁剪数据量，
+      避免全表扫描。使用 BETWEEN 日期常量格式。
+    related:
+      - RULE.DATE.HIVE_CONSTANT_WINDOW
+      - RULE.LINT.PARTITION_REQUIRED
+      - SNIPPET.STRUCTURE.PARTITION_FILTER
+
+  - id: TERM.SQL.STEP_TABLE
+    term: 分步落表
+    aliases:
+      - ====step:N====
+    definition: >
+      定时任务/报表场景使用的分步执行模式。每步建一张中间表，最终聚合输出。
+      仅限特定场景使用，普通查询不生成建表/删表语句。
+    related:
+      - SNIPPET.STRUCTURE.STEP_TABLE_SKELETON
+
+  # ---- 按实际项目添加业务术语 ----

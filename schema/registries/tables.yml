@@ -1,0 +1,42 @@
+# =============================================================================
+# 表资产注册表 (Tables Registry)
+# =============================================================================
+# 单一事实源，集中管理所有数据表的元数据。
+# 每个表必须包含：库名、表名、粒度、分区字段、主键、常用字段和 JOIN 关系。
+#
+# 表 ID 命名规范：TABLE.{database}.{table_name}
+# 状态取值：active（完整可用）、partial（部分可用）、draft（待补充）
+# =============================================================================
+
+version: 1.0.0
+updated_at: REPLACE_ME
+
+tables:
+  # ---- 示例：一个标准表的定义 ----
+  # - id: TABLE.example_db.example_table
+  #   database: example_db
+  #   table: example_table
+  #   status: active
+  #   grain: 每行一条 xxx 记录
+  #   partition:
+  #     field: partition_date
+  #     format: yyyy-MM-dd
+  #   primary_keys:
+  #     - id_field
+  #   fields:
+  #     - name: field_a
+  #       type: string
+  #       description: 字段说明
+  #     - name: field_b
+  #       type: bigint
+  #       description: 字段说明
+  #   joins:
+  #     - target: TABLE.other_db.other_table
+  #       on: "a.key_field = b.key_field"
+  #       type: LEFT JOIN
+  #   source_authority: authoritative_raw
+  #   sources:
+  #     - raw/xxx.sql
+  #   notes: 补充说明
+
+  # ---- 按实际项目填充 ----

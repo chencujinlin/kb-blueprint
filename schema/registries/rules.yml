@@ -1,0 +1,93 @@
+# =============================================================================
+# 规则注册表 (Rules Registry)
+# =============================================================================
+# 单一事实源，集中管理所有业务规则、筛选规则、剔除规则、日期规则等。
+# 当规则注册表与 wiki 页面冲突时，以注册表为准。
+#
+# 规则 ID 命名规范：RULE.{分类}.{描述}
+# 状态取值：active（已确认可用）、review（待确认/阻塞）、reference（仅参考）、archive（已废弃）
+# =============================================================================
+
+version: 1.0.0
+updated_at: REPLACE_ME
+
+rules:
+  # ---- 日期时间规则 ----
+  - id: RULE.DATE.HIVE_CONSTANT_WINDOW
+    name: 日期常量窗口模板
+    status: active
+    expression: >
+      partition_date >= '${PARTITION_START_DATE}'
+      AND partition_date <= '${PARTITION_END_DATE}'
+    params:
+      PARTITION_START_DATE: required
+      PARTITION_END_DATE: required
+    notes: >
+      日期口径按需求确定。生成 SQL 时优先把动态日期解析为常量，保障分区裁剪。
+      不默认固定天数。
+
+  - id: RULE.DATE.YESTERDAY_WEEK_MONTH
+    name: 昨日/近七日/月累计窗口模板
+    status: active
+    windows:
+      yesterday:
+        - ${YESTERDAY}
+        - ${YESTERDAY}
+      last_7_days:
+        - ${LAST_7_START_DATE}
+        - ${YESTERDAY}
+      month_to_yesterday:
+        - ${MONTH_START_DATE}
+        - ${YESTERDAY}
+    notes: >
+      仅在需求明确需要日报日/周/月三组输出时使用；不是全局固定日期口径。
+
+  # ---- 数据范围规则 ----
+  # 按实际项目添加，示例：
+  # - id: RULE.SCOPE.STANDARD_CENTRES
+  #   name: 标准数据范围
+  #   status: active
+  #   values:
+  #     field_name:
+  #       - 取值1
+  #       - 取值2
+
+  # ---- 过滤/剔除规则 ----
+  # 按实际项目添加，示例：
+  # - id: RULE.EXCLUSION.COMMON
+  #   name: 通用剔除规则
+  #   status: active
+  #   rules:
+  #     - condition: "field NOT LIKE '%排除条件%'"
+  #       description: 排除说明
+  #     - condition: "field NOT IN ('值1', '值2')"
+  #       description: 排除说明
+
+  # ---- 分类/映射规则 ----
+  # 按实际项目添加，示例：
+  # - id: RULE.CLASSIFICATION.EXAMPLE
+  #   name: 分类映射
+  #   status: active
+  #   values:
+  #     大分类:
+  #       - 子分类1
+  #       - 子分类2
+
+  # ---- 系统格式规则 ----
+  - id: RULE.LINT.PARTITION_REQUIRED
+    name: 分区字段必须裁剪
+    status: active
+    expression: "有 partition_date 的表必须使用 BETWEEN 条件限定范围"
+    severity: critical
+
+  - id: RULE.LINT.NO_SELECT_STAR
+    name: 禁止 SELECT *
+    status: active
+    expression: "必须显式列出字段"
+    severity: warning
+
+  - id: RULE.LINT.NO_DANGEROUS_OP
+    name: 危险操作拦截
+    status: active
+    expression: "拦截 DROP DATABASE / TRUNCATE / DELETE / INSERT OVERWRITE（非报表场景）"
+    severity: critical

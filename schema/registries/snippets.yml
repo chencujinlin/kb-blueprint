@@ -1,0 +1,67 @@
+# =============================================================================
+# Snippet 注册表 (Snippets Registry)
+# =============================================================================
+# 单一事实源，集中管理所有可复用的 SQL 片段。
+# 每个 snippet 必须包含：路径、参数、输入字段、输出字段、依赖关系。
+#
+# Snippet ID 命名规范：SNIPPET.{分类}.{描述}
+# 状态取值：active（已确认可用）、draft（待补充）、review（待确认）
+# =============================================================================
+
+version: 1.0.0
+updated_at: REPLACE_ME
+
+snippets:
+  # ---- 结构型 Snippets ----
+
+  - id: SNIPPET.STRUCTURE.PARTITION_FILTER
+    name: 分区过滤模板
+    path: wiki/sql_capabilities/snippets/分区过滤模板.sql.md
+    status: active
+    params:
+      - TABLE_NAME
+      - PARTITION_START_DATE
+      - PARTITION_END_DATE
+    required_fields:
+      - partition_date
+    outputs:
+      - "WHERE partition_date BETWEEN '...' AND '...'"
+    notes: 所有有分区的大表必须使用此模板。
+
+  - id: SNIPPET.STRUCTURE.NULLIF_SAFE_DIVIDE
+    name: NULLIF 安全除法
+    path: wiki/sql_capabilities/snippets/安全除法.sql.md
+    status: active
+    required_fields: []
+    outputs:
+      - "numerator / NULLIF(denominator, 0)"
+    notes: 避免除零错误。
+
+  - id: SNIPPET.STRUCTURE.CTE_SKELETON
+    name: CTE 骨架模板
+    path: wiki/sql_capabilities/snippets/CTE骨架模板.sql.md
+    status: active
+    params: []
+    outputs:
+      - "WITH ... AS (...) SELECT ... FROM ..."
+    notes: 普通查询使用 CTE 分步，每个 CTE 职责单一。
+
+  - id: SNIPPET.STRUCTURE.STEP_TABLE_SKELETON
+    name: 分步落表骨架
+    path: wiki/sql_capabilities/snippets/分步落表骨架.sql.md
+    status: active
+    params:
+      - STEP_NUMBER
+      - TARGET_TABLE
+    outputs:
+      - "====step:N==== DROP TABLE IF EXISTS ... CREATE TABLE ... AS SELECT ..."
+    notes: 仅定时任务/报表场景使用。
+
+  # ---- 按实际项目添加业务 snippets ----
+  # - id: SNIPPET.BIZ.COMMON_FILTERS
+  #   name: 通用筛选条件
+  #   path: wiki/sql_capabilities/snippets/通用筛选条件.sql.md
+  #   status: active
+  #   depends_on:
+  #     - RULE.SCOPE.STANDARD
+  #   ... 

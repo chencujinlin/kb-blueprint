@@ -1,0 +1,8 @@
+.git/
+.obsidian/
+.DS_Store
+credentials*
+*.tmp
+*.temp
+*.cache
+raw/

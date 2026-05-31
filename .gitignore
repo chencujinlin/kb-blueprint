@@ -1,0 +1,20 @@
+# 构建后文件
+.obsidian/
+.DS_Store
+
+# 凭证和敏感信息
+credentials*
+*_credentials*
+*.pem
+*.key
+
+# 临时文件
+*.tmp
+*.temp
+*.cache
+*.swp
+*~
+
+# 本地配置
+.env
+.env.local

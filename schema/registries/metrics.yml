@@ -1,0 +1,45 @@
+# =============================================================================
+# 指标注册表 (Metrics Registry)
+# =============================================================================
+# 单一事实源，集中管理所有指标的口径定义。
+# 每个指标必须包含：公式、分子分母、时间粒度、维度、依赖规则和表。
+#
+# 指标 ID 命名规范：METRIC.{分类}.{指标名}
+# 状态取值：active（已确认可用）、draft（待补充）、review（待确认）、archive（已废弃）
+# =============================================================================
+
+version: 1.0.0
+updated_at: REPLACE_ME
+
+metrics:
+  # ---- 示例：一个标准指标的定义 ----
+  # - id: METRIC.EXAMPLE.RATE
+  #   name: 示例指标名称
+  #   status: active
+  #   formula: numerator_qty / denominator_qty
+  #   numerator:
+  #     description: 分子说明
+  #     fields:
+  #       - field_a
+  #       - field_b
+  #     time_field: date_field
+  #   denominator:
+  #     description: 分母说明
+  #     fields:
+  #       - field_c
+  #     time_field: date_field
+  #   rules:
+  #     - RULE.EXAMPLE_RULE_1
+  #     - RULE.EXAMPLE_RULE_2
+  #   tables:
+  #     - TABLE.example.table_name
+  #   dimensions:
+  #     - dim_1
+  #     - dim_2
+  #   time_grain: day / week / month
+  #   source_authority: user_confirmed
+  #   sources:
+  #     - raw/xxx.sql
+  #   notes: 补充说明
+
+  # ---- 按实际项目填充 ----

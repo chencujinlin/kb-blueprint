@@ -1,0 +1,66 @@
+# =============================================================================
+# 迁移状态快照 (Migration Status)
+# =============================================================================
+# 机器可读的迁移进度快照，配合 migration_inventory.md（人工详细台账）使用。
+# 更新时机：每次迁移台账发生实质性变化时。
+# =============================================================================
+
+version: 1.0.0
+updated_at: REPLACE_ME
+
+modules:
+  architecture_skeleton:
+    total: 8
+    done: 8
+    partial: 0
+    pending: 0
+    skipped: 0
+    percent: 100
+
+  business_knowledge:
+    total: 0
+    done: 0
+    partial: 0
+    pending: 0
+    skipped: 0
+    percent: 0
+
+  data_dictionary:
+    total: 0
+    done: 0
+    partial: 0
+    pending: 0
+    skipped: 0
+    percent: 0
+
+  metrics:
+    total: 0
+    done: 0
+    partial: 0
+    pending: 0
+    skipped: 0
+    percent: 0
+
+  sql_capabilities:
+    total: 0
+    done: 0
+    partial: 0
+    pending: 0
+    skipped: 0
+    percent: 0
+
+  raw_preservation:
+    total: 0
+    done: 0
+    partial: 0
+    pending: 0
+    skipped: 0
+    percent: 0
+
+  skills:
+    total: 4
+    done: 1
+    partial: 0
+    pending: 3
+    skipped: 0
+    percent: 25

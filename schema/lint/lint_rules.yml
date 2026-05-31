@@ -1,0 +1,74 @@
+# =============================================================================
+# Lint 规则 (Lint Rules)
+# =============================================================================
+# SQL 静态检查规则。检查项分为：
+#   critical: 会导致结果错误，必须修复
+#   warning: 不影响结果但不规范，建议修复
+#   info: 改进建议，可选
+# =============================================================================
+
+version: 1.0.0
+updated_at: REPLACE_ME
+
+rules:
+  # ---- SQL 正确性 ----
+  - id: LINT.PARTITION_MISSING
+    name: 缺少分区过滤
+    severity: critical
+    check: 有分区的表必须使用 partition_date BETWEEN 条件
+    applies_to: 所有 SQL 生成
+
+  - id: LINT.JOIN_NO_ON
+    name: JOIN 缺少 ON 条件
+    severity: critical
+    check: 每个 JOIN 必须有完整的 ON/USING 条件
+    applies_to: 所有 SQL 生成
+
+  - id: LINT.DUPLICATE_DIMENSION
+    name: 疑似笛卡尔积
+    severity: warning
+    check: 多表 JOIN 时检查是否可能存在交叉连接
+    applies_to: 所有 SQL 生成
+
+  # ---- 格式规范 ----
+  - id: LINT.SELECT_STAR
+    name: SELECT * 使用
+    severity: warning
+    check: 是否显式列出所有字段
+    applies_to: 所有 SQL 生成
+
+  - id: LINT.NO_PARTITION_FILTER
+    name: 大表无分区裁剪
+    severity: warning
+    check: 查询大表时是否使用了分区字段过滤
+    applies_to: 所有 SQL 生成
+
+  - id: LINT.ORDER_BY_ALIAS
+    name: ORDER BY 引用问题
+    severity: warning
+    check: ORDER BY 是否引用了输出别名（尤其是有计算字段或别名时）
+    applies_to: 所有 SQL 生成
+
+  # ---- 定时任务/报表规范 ----
+  - id: LINT.REPORT_CHINESE_ALIAS
+    name: 报表任务含中文列别名
+    severity: warning
+    check: 定时任务/报表的最终输出是否使用了英文列别名
+    applies_to: mail_report_sql
+
+  - id: LINT.REPORT_STEP_INTEGER
+    name: step 编号非整数
+    severity: critical
+    check: 分步执行标记是否为 ====step:N====（N 为整数）
+    applies_to: mail_report_sql
+
+  - id: LINT.REPORT_WRONG_DB
+    name: 落表目标库非法
+    severity: critical
+    check: 中间表是否落在允许的数据库中
+    applies_to: mail_report_sql
+
+  # ---- 业务规则 ----
+  # 按实际项目添加业务层面的 lint 规则
+  # - id: LINT.BIZ.RULE_MISSING
+  #   ...
